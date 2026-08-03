@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>듀크학원 — 언어를 통해 아이들의 세계를 넓혀주는 영어전인교육센터</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,600&family=Gaegu:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+  :root{
+    --cover:#1F3B2C;
+    --cover-dark:#132218;
+    --cover-light:#2C5A40;
+    --gold:#C6A15B;
+    --gold-light:#E6D19F;
+    --paper:#F6F1E4;
+    --paper2:#FBF8F1;
+    --ink:#211F1A;
+    --ink-soft:#514C3F;
+    --red:#A6402F;
+    --line:#DDD0AF;
+    --shadow: 0 24px 60px -20px rgba(19,34,24,0.35);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Pretendard', -apple-system, sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  .serif{ font-family:'Fraunces', serif; }
+  .mono{ font-family:'IBM Plex Mono', monospace; letter-spacing:0.02em; }
+  .hand{ font-family:'Gaegu', cursive; }
+  a{ color:inherit; text-decoration:none; }
+  img,svg{ display:block; max-width:100%; }
+
+  /* ---------- reveal ---------- */
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .8s ease, transform .8s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- header ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 6vw;
+    background:rgba(246,241,228,0.0);
+    transition:background .4s ease, box-shadow .4s ease, padding .4s ease;
+  }
+  header.scrolled{
+    background:rgba(251,248,241,0.92);
+    backdrop-filter:blur(10px);
+    box-shadow:0 1px 0 var(--line);
+    padding:14px 6vw;
+  }
+  .logo{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:1.35rem;
+    color:var(--cover);
+    letter-spacing:0.01em;
+  }
+  header.scrolled .logo, header:not(.scrolled) .logo{ color:var(--cover); }
+  header:not(.scrolled) .logo{ color:var(--gold-light); }
+  nav{ display:flex; align-items:center; gap:34px; }
+  nav a{
+    font-size:0.92rem; font-weight:500;
+    color:var(--ink-soft);
+    position:relative;
+  }
+  header:not(.scrolled) nav a{ color:rgba(246,241,228,0.82); }
+  nav a.nav-cta{
+    background:var(--red); color:var(--paper2)!important;
+    padding:9px 18px; border-radius:2px;
+    font-weight:600;
+  }
+  .nav-links{ display:flex; gap:30px; }
+  @media(max-width:760px){ .nav-links{display:none;} }
+
+  /* ---------- hero (book cover) ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    background:
+      radial-gradient(120% 90% at 15% -10%, var(--cover-light) 0%, transparent 55%),
+      linear-gradient(160deg, var(--cover) 0%, var(--cover-dark) 100%);
+    color:var(--paper2);
+    display:flex; flex-direction:column; justify-content:center;
+    padding:120px 8vw 160px;
+    overflow:hidden;
+  }
+  .hero::before{
+    /* cloth texture */
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(0,0,0,0.05) 0px, rgba(0,0,0,0.05) 1px, transparent 1px, transparent 3px),
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 3px);
+    pointer-events:none;
+    opacity:0.5;
+  }
+  .hero-inner{ position:relative; max-width:760px; z-index:2; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem; letter-spacing:0.18em;
+    color:var(--gold-light);
+    border:1px solid rgba(230,209,159,0.4);
+    padding:7px 14px; border-radius:2px;
+    margin-bottom:34px;
+    opacity:0;
+  }
+  .eyebrow::before{ content:"✎"; }
+  .hero h1{
+    font-size:clamp(2.6rem, 6vw, 4.6rem);
+    font-weight:900;
+    letter-spacing:-0.01em;
+    color:var(--paper2);
+    text-shadow:0 2px 24px rgba(0,0,0,0.25);
+    opacity:0;
+  }
+  .hero h1 .foil{
+    background:linear-gradient(100deg, var(--gold-light) 10%, var(--gold) 45%, var(--gold-light) 60%, var(--gold) 90%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p.slogan{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(1.15rem, 2.1vw, 1.5rem);
+    margin-top:22px;
+    max-width:520px;
+    color:rgba(246,241,228,0.88);
+    opacity:0;
+  }
+  .hero-meta{
+    display:flex; gap:28px; margin-top:44px; flex-wrap:wrap;
+    opacity:0;
+  }
+  .hero-meta div{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem; color:rgba(230,209,159,0.75);
+    border-left:2px solid var(--gold);
+    padding-left:12px;
+  }
+  .hero-meta strong{ display:block; color:var(--paper2); font-size:0.86rem; margin-bottom:2px; font-family:'Pretendard'; font-weight:600;}
+  .hero-cta{
+    margin-top:48px; display:flex; gap:16px; flex-wrap:wrap; opacity:0;
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:15px 28px; font-weight:600; font-size:0.95rem;
+    border-radius:2px; cursor:pointer; border:none;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+  }
+  .btn-primary{ background:var(--red); color:var(--paper2); }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 12px 24px -10px rgba(166,64,47,0.6); }
+  .btn-ghost{ background:transparent; color:var(--gold-light); border:1px solid rgba(230,209,159,0.5); }
+  .btn-ghost:hover{ background:rgba(230,209,159,0.08); }
+
+  /* torn page edge at bottom of hero */
+  .torn{
+    position:absolute; left:0; right:0; bottom:-1px; height:64px;
+    background:var(--paper);
+    clip-path: polygon(0% 40%, 3% 20%, 6% 45%, 9% 15%, 12% 50%, 15% 25%, 18% 42%, 21% 10%, 24% 48%, 27% 22%, 30% 44%, 33% 18%, 36% 50%, 39% 26%, 42% 40%, 45% 12%, 48% 46%, 51% 20%, 54% 48%, 57% 16%, 60% 42%, 63% 24%, 66% 50%, 69% 14%, 72% 44%, 75% 20%, 78% 46%, 81% 18%, 84% 42%, 87% 24%, 90% 48%, 93% 16%, 96% 44%, 100% 30%, 100% 100%, 0% 100%);
+  }
+
+  /* ---------- section shells ---------- */
+  section{ position:relative; }
+  .wrap{ max-width:1120px; margin:0 auto; padding:0 8vw; }
+  .section-head{ padding:100px 0 50px; text-align:center; }
+  .section-head .tag{
+    font-family:'IBM Plex Mono', monospace; font-size:0.78rem;
+    letter-spacing:0.16em; color:var(--red); margin-bottom:16px; display:block;
+  }
+  .section-head h2{
+    font-family:'Fraunces', serif; font-weight:700; font-size:clamp(1.8rem,3.6vw,2.6rem);
+    color:var(--cover);
+  }
+  .section-head p{ margin-top:14px; color:var(--ink-soft); max-width:520px; margin-left:auto; margin-right:auto; }
+
+  /* ---------- 강점 chapters ---------- */
+  .chapters{ padding-bottom:60px; }
+  .chapter{
+    display:grid;
+    grid-template-columns:150px 1fr 260px;
+    gap:36px;
+    align-items:start;
+    padding:44px 38px;
+    margin-bottom:26px;
+    background:var(--paper2);
+    border:1px solid var(--line);
+    border-radius:4px;
+    position:relative;
+    background-image: repeating-linear-gradient(180deg, transparent, transparent 33px, var(--line) 34px);
+    transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+  }
+  .chapter:hover{ transform:translateY(-4px) rotate(-0.15deg); box-shadow:var(--shadow); border-color:var(--gold); }
+  .chapter .num{
+    font-family:'Fraunces', serif; font-weight:900; font-size:3.6rem;
+    color:var(--line);
+    line-height:1;
+    -webkit-text-stroke:1.5px var(--gold);
+    color:transparent;
+  }
+  .chapter .body h3{
+    font-family:'Fraunces', serif; font-weight:700; font-size:1.35rem;
+    color:var(--cover); margin-bottom:10px;
+  }
+  .chapter .body p{ color:var(--ink-soft); font-size:0.98rem; }
+  .chapter .note{
+    font-family:'Gaegu', cursive; font-size:1.2rem;
+    color:var(--red);
+    transform:rotate(-2deg);
+    border:1.5px solid var(--red);
+    border-radius:50%;
+    padding:16px 10px;
+    text-align:center;
+    line-height:1.3;
+    position:relative;
+    align-self:center;
+    justify-self:end;
+  }
+  .chapter .note::before{
+    content:""; position:absolute; inset:5px;
+    border:1px solid var(--red); border-radius:50%; opacity:0.5;
+  }
+  @media(max-width:860px){
+    .chapter{ grid-template-columns:1fr; }
+    .chapter .num{ font-size:2.4rem; }
+    .chapter .note{ justify-self:start; transform:rotate(-1deg); }
+  }
+
+  /* ---------- signature: 독서록 워크북 ---------- */
+  .signature{
+    background:var(--cover-dark);
+    padding:110px 8vw;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+  }
+  .signature .copy .tag{ font-family:'IBM Plex Mono',monospace; font-size:0.78rem; letter-spacing:0.16em; color:var(--gold); }
+  .signature .copy h2{
+    font-family:'Fraunces', serif; font-weight:700; color:var(--paper2);
+    font-size:clamp(1.7rem,3vw,2.3rem); margin:16px 0 20px;
+  }
+  .signature .copy p{ color:rgba(246,241,228,0.78); margin-bottom:14px; max-width:440px; }
+  .signature .copy ul{ margin-top:26px; list-style:none; }
+  .signature .copy li{
+    display:flex; gap:12px; margin-bottom:12px; color:var(--paper2); font-size:0.95rem;
+  }
+  .signature .copy li::before{ content:"·"; color:var(--gold); font-weight:900; font-size:1.4rem; line-height:0.8; }
+
+  .worknote{
+    background:var(--paper2);
+    border-radius:3px;
+    padding:34px 34px 30px;
+    transform:rotate(1.4deg);
+    box-shadow:var(--shadow);
+    position:relative;
+    background-image: repeating-linear-gradient(180deg, transparent, transparent 30px, var(--line) 31px);
+  }
+  .worknote::before{
+    content:"독서 감상 워크북"; position:absolute; top:-14px; left:26px;
+    background:var(--gold); color:var(--cover-dark);
+    font-family:'IBM Plex Mono',monospace; font-size:0.72rem; font-weight:600;
+    padding:6px 12px; letter-spacing:0.06em; border-radius:2px;
+    box-shadow:0 6px 14px -6px rgba(0,0,0,0.4);
+  }
+  .worknote .meta{ display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:var(--ink-soft); margin-bottom:16px; padding-top:6px;}
+  .worknote h4{ font-family:'Fraunces',serif; font-size:1.15rem; color:var(--cover); margin-bottom:10px;}
+  .worknote .hand-text{
+    font-family:'Gaegu', cursive; font-size:1.28rem; color:#2A2A26;
+    line-height:1.85;
+  }
+  .worknote .stamp{
+    position:absolute; right:24px; bottom:20px;
+    width:88px; height:88px; border-radius:50%;
+    border:3px solid var(--red);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--red); font-family:'Gaegu',cursive; font-weight:700; font-size:1.2rem;
+    transform:rotate(-14deg);
+    opacity:0.9;
+  }
+  .worknote .check{ color:var(--red); font-family:'Gaegu',cursive; font-size:1.1rem; margin-top:16px; }
+  @media(max-width:860px){ .signature{ grid-template-columns:1fr; } .worknote{ transform:rotate(0.6deg);} }
+
+  /* ---------- CTA form ---------- */
+  .apply{ padding:110px 8vw 130px; background:var(--paper); }
+  .apply-card{
+    max-width:640px; margin:0 auto;
+    background:var(--paper2);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:52px 46px 44px;
+    position:relative;
+    box-shadow:var(--shadow);
+  }
+  .apply-card .tab{
+    position:absolute; top:-18px; left:40px;
+    background:var(--red); color:var(--paper2);
+    font-family:'IBM Plex Mono',monospace; font-size:0.78rem; letter-spacing:0.1em;
+    padding:9px 18px; border-radius:2px;
+  }
+  .apply-card h2{ font-family:'Fraunces',serif; font-weight:700; color:var(--cover); font-size:1.7rem; margin-bottom:10px; }
+  .apply-card > p{ color:var(--ink-soft); margin-bottom:34px; font-size:0.95rem;}
+  .field{ margin-bottom:22px; }
+  .field label{
+    display:block; font-family:'IBM Plex Mono',monospace; font-size:0.74rem;
+    letter-spacing:0.06em; color:var(--ink-soft); margin-bottom:8px;
+  }
+  .field input, .field select{
+    width:100%; border:none; border-bottom:1.5px solid var(--line);
+    background:transparent; padding:10px 2px; font-size:1.02rem; font-family:'Pretendard';
+    color:var(--ink);
+    transition:border-color .25s ease;
+  }
+  .field input:focus, .field select:focus{ outline:none; border-color:var(--red); }
+  .field input::placeholder{ color:#B7AE94; }
+  .row2{ display:grid; grid-template-columns:1fr 1fr; gap:20px 24px; }
+  @media(max-width:520px){ .row2{ grid-template-columns:1fr; } }
+  .submit-btn{
+    width:100%; margin-top:14px;
+    background:var(--cover); color:var(--paper2);
+    padding:16px; font-weight:700; font-size:1rem;
+    border:none; border-radius:3px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    transition:background .25s ease, transform .25s ease;
+  }
+  .submit-btn:hover{ background:var(--cover-light); transform:translateY(-2px); }
+  .submit-btn:focus-visible, .btn:focus-visible, nav a:focus-visible{ outline:2px solid var(--red); outline-offset:3px; }
+  .success{
+    display:none; text-align:center; padding:20px 0 4px;
+  }
+  .success.show{ display:block; }
+  .success .seal{
+    width:76px; height:76px; border-radius:50%; border:3px solid var(--red); color:var(--red);
+    display:flex; align-items:center; justify-content:center; margin:0 auto 18px;
+    font-family:'Gaegu',cursive; font-size:1rem; font-weight:700; transform:rotate(-10deg);
+  }
+  .success h3{ font-family:'Fraunces',serif; color:var(--cover); margin-bottom:8px;}
+  .success p{ color:var(--ink-soft); font-size:0.92rem;}
+  .apply-form.hide{ display:none; }
+
+  footer{
+    background:var(--cover-dark); color:rgba(246,241,228,0.6);
+    text-align:center; padding:38px 6vw; font-size:0.85rem;
+  }
+  footer strong{ color:var(--gold-light); font-family:'Fraunces',serif; }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal, .hero *, .torn{ transition:none!important; animation:none!important; opacity:1!important; transform:none!important; }
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="logo">듀크학원</div>
+  <nav>
+    <div class="nav-links">
+      <a href="#strengths">강점</a>
+      <a href="#signature">독서 워크북</a>
+      <a href="#apply">신청하기</a>
+    </div>
+    <a href="#apply" class="nav-cta">상담 신청</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow" id="eb">초·중·고 영어·수학 전문교육</span>
+    <h1 id="h1">언어를 통해<br><span class="foil">아이들의 세계</span>를 넓히다</h1>
+    <p class="slogan" id="slg">진정한 영어전인교육센터, 듀크학원</p>
+    <div class="hero-meta" id="hm">
+      <div><strong>1:1 개별코칭</strong>성향과 속도에 맞춘 커리큘럼</div>
+      <div><strong>영어독서 문해력</strong>초등부터 원서·워크북 진행</div>
+      <div><strong>내신 · 성적관리</strong>중·고 서술형까지 체계적으로</div>
+    </div>
+    <div class="hero-cta" id="hc">
+      <a href="#apply" class="btn btn-primary">신청폼 작성하기</a>
+      <a href="#strengths" class="btn btn-ghost">듀크학원 살펴보기</a>
+    </div>
+  </div>
+  <div class="torn"></div>
+</section>
+
+<section id="strengths">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag">DUKE CURRICULUM — 4 CHAPTERS</span>
+      <h2>초등 독서에서 고등 내신까지,<br>한 권으로 이어지는 성장</h2>
+      <p>듀크학원의 4가지 강점은 따로 떨어진 특징이 아니라, 아이가 실제로 거쳐가는 성장의 순서입니다.</p>
+    </div>
+
+    <div class="chapters">
+      <div class="chapter reveal">
+        <div class="num">01</div>
+        <div class="body">
+          <h3>1:1 개별코칭 커리큘럼</h3>
+          <p>같은 학년이라도 아이마다 이해 속도와 성향은 다릅니다. 듀크학원은 개인별 진단을 바탕으로 커리큘럼을 다시 짜고, 속도를 아이에게 맞춥니다.</p>
+        </div>
+        <div class="note">시작은<br>맞춤진단부터</div>
+      </div>
+
+      <div class="chapter reveal">
+        <div class="num">02</div>
+        <div class="body">
+          <h3>영어독서로 다지는 문해력</h3>
+          <p>초등부터 원서를 직접 읽고 감상평을 씁니다. 워크북으로 매 단계를 기록하면서, 읽는 힘이 곧 이해하는 힘이 되도록 훈련합니다.</p>
+        </div>
+        <div class="note">읽고,<br>쓰고,<br>남긴다</div>
+      </div>
+
+      <div class="chapter reveal">
+        <div class="num">03</div>
+        <div class="body">
+          <h3>서술형 · 수행평가 관리</h3>
+          <p>초등부터 쌓아온 독서 훈련은 자연스럽게 서술형 답안 작성 능력으로 이어집니다. 수행평가에서 흔들리지 않는 이유입니다.</p>
+        </div>
+        <div class="note">읽기가<br>답안이<br>되다</div>
+      </div>
+
+      <div class="chapter reveal">
+        <div class="num">04</div>
+        <div class="body">
+          <h3>중·고 내신 관리 &amp; 성적 향상</h3>
+          <p>탄탄한 문해력 위에 정밀한 내신 관리를 더합니다. 학교 시험 일정과 범위에 맞춘 관리로, 빠른 성적 향상을 만듭니다.</p>
+        </div>
+        <div class="note">결과로<br>증명</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="signature" class="signature">
+  <div class="copy reveal">
+    <span class="tag">SIGNATURE PROGRAM</span>
+    <h2>아이의 손글씨가 남는<br>독서 감상 워크북</h2>
+    <p>듀크학원의 영어독서 수업은 읽는 것으로 끝나지 않습니다. 원서를 읽고, 스스로의 언어로 감상평을 쓰고, 선생님의 코멘트로 다시 채워지는 과정을 거칩니다.</p>
+    <ul>
+      <li>원서 완독 후 감상평 워크북 직접 작성</li>
+      <li>담당 선생님의 첨삭 코멘트로 즉시 피드백</li>
+      <li>누적된 워크북이 곧 문해력 성장 기록이 됩니다</li>
+    </ul>
+  </div>
+  <div class="worknote reveal">
+    <div class="meta"><span>NAME · 학생</span><span>WEEK 12</span></div>
+    <h4>오늘 읽은 이야기</h4>
+    <p class="hand-text">주인공이 무서워도 한 걸음 나아가는 장면이 제일 기억에 남았다. 나라면 그렇게 용기를 낼 수 있었을지 생각해봤다.</p>
+    <p class="check">✓ 자기 생각을 근거와 함께 잘 정리했어요. 다음엔 인물의 감정 변화를 한 문장 더 추가해볼까요?</p>
+    <div class="stamp">참<br>잘했어요</div>
+  </div>
+</section>
+
+<section id="apply" class="apply">
+  <div class="apply-card reveal">
+    <span class="tab">신청서 · APPLICATION</span>
+    <h2>듀크학원, 지금 시작하세요</h2>
+    <p>아래 정보를 남겨주시면 담당 선생님이 확인 후 순서대로 연락드립니다.</p>
+
+    <form class="apply-form" id="applyForm">
+      <div class="field">
+        <label for="stuName">학생 이름</label>
+        <input id="stuName" name="stuName" type="text" placeholder="예) 홍길동" required>
+      </div>
+      <div class="field">
+        <label for="parentPhone">학부모 전화번호</label>
+        <input id="parentPhone" name="parentPhone" type="tel" placeholder="010-0000-0000" required>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="stuSchool">학생 학교</label>
+          <input id="stuSchool" name="stuSchool" type="text" placeholder="예) OO초등학교" required>
+        </div>
+        <div class="field">
+          <label for="stuGrade">학생 학년</label>
+          <input id="stuGrade" name="stuGrade" type="text" placeholder="예) 초4" required>
+        </div>
+      </div>
+      <button type="submit" class="submit-btn">신청서 제출하기</button>
+    </form>
+
+    <div class="success" id="successBox">
+      <div class="seal">접수<br>완료</div>
+      <h3>신청이 접수되었습니다</h3>
+      <p>남겨주신 연락처로 담당 선생님이 순서대로 안내드릴게요.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>듀크학원</strong> · 언어를 통해 아이들의 세계를 넓혀주는 진정한 영어전인교육센터<br>
+  대구광역시 수성구 · 초·중·고 영어·수학 전문교육
+</footer>
+
+<script>
+  // header background on scroll
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // hero entrance
+  const heroEls = [
+    {el: document.getElementById('eb'), delay: 80},
+    {el: document.getElementById('h1'), delay: 220},
+    {el: document.getElementById('slg'), delay: 420},
+    {el: document.getElementById('hm'), delay: 560},
+    {el: document.getElementById('hc'), delay: 680},
+  ];
+  heroEls.forEach(({el, delay}) => {
+    el.style.transform = 'translateY(16px)';
+    el.style.transition = 'opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1)';
+    setTimeout(() => { el.style.opacity = 1; el.style.transform = 'translateY(0)'; }, delay);
+  });
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // stagger chapter cards slightly
+  document.querySelectorAll('.chapter').forEach((el, i) => {
+    el.style.transitionDelay = (i * 90) + 'ms';
+  });
+
+  // form submit (front-end only demo)
+  const form = document.getElementById('applyForm');
+  const successBox = document.getElementById('successBox');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    form.classList.add('hide');
+    successBox.classList.add('show');
+  });
+</script>
+
+</body>
+</html>
